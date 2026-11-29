@@ -1,0 +1,2114 @@
+/* MOKU desktop artwork geometry from Figma frame 1036:12.
+   Image wrappers retain their painted bounds and image fill transforms. */
+.moku-page {
+  margin: 0;
+  background: #020407;
+  color: #f4f8fb;
+  font-family: 'Noto Sans SC', Manrope, sans-serif;
+}
+.moku-page #main { width: 100%; margin: 0; }
+.moku-page .detail-nav { font-family: Manrope, 'Noto Sans SC', sans-serif; }
+.moku-page .nav-short { display: none; }
+@media (max-width: 680px) {
+  .moku-page .detail-links a > span[aria-hidden] { display: none; }
+  .moku-page .detail-nav .nav-short { display: inline; color: inherit; }
+}
+.moku-artboard {
+  --moku-artboard-scale: min(1, calc(100vw / 1440px));
+  --moku-content-group-space: 72px;
+  width: 1440px;
+  margin-inline: auto;
+  zoom: var(--moku-artboard-scale);
+}
+.moku-artboard :is(p, h1, ul) { margin: 0; padding: 0; }
+.moku-artboard :is(.moku-style-53, .moku-style-62, .moku-style-85, .moku-style-145, .moku-style-157, .moku-style-169, .moku-style-183) {
+  text-align:center;
+  white-space:normal;
+}
+.moku-artboard [data-node-id="1036:112"] { width:333px; }
+.moku-artboard [data-node-id="1036:139"] { width:507px; }
+.moku-artboard * { box-sizing: border-box; border-style: solid; border-width: 0; }
+.moku-artboard a { color: inherit; text-decoration: none; }
+.moku-artboard a:hover { color: var(--accent); }
+.moku-artboard a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.moku-skip { position: fixed; top: 0; left: 12px; padding: 10px; transform: translateY(-110%); z-index: 21; background: #afddff; color: #020407; }
+.moku-skip:focus { transform: none; }
+.moku-page .project-footer { width: min(100% - 40px, 1238px); margin-inline: auto; }
+
+/* Adspark typography, applied within the existing MOKU artwork boxes. */
+.moku-page,
+.moku-page .moku-artboard > div { font-family: Manrope, 'Noto Sans SC', sans-serif; }
+.moku-page .moku-artboard h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 115px;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.055em;
+}
+.moku-page .moku-artboard [data-node-id="1036:19"] {
+  font-family: Manrope, 'Noto Sans SC', sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+}
+.moku-page .moku-artboard :is(.moku-style-41, [data-node-id="1036:159"]) {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -.025em;
+}
+.moku-page .moku-artboard .moku-style-36 > span {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.moku-page .moku-artboard :has(> .moku-style-36) { padding-top: 4px; }
+.moku-page .moku-artboard [data-node-id="1036:20"] {
+  font-family: Manrope, 'Noto Sans SC', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.875;
+}
+
+/* Match the comparison slot in Figma and keep image layers above their placeholders. */
+.moku-artboard [data-node-id="1058:653"] { width: 229px; }
+.moku-artboard :is(
+  [data-node-id="1075:1045"],
+  [data-node-id="1064:904"],
+  [data-node-id="1064:923"],
+  [data-node-id="1064:927"]
+) { z-index: 1; }
+
+.moku-artboard .moku-style-1, .moku-artboard.moku-style-1 {
+  background:#020407;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:112px;
+  align-items:flex-start;
+  padding-bottom:52px;
+  padding-inline:101px;
+  position:relative;
+  width:100%;height:100%;
+}
+
+.moku-artboard .moku-style-2 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:flex-start;
+  position:relative;
+  flex-shrink:0;
+  width:1238px;
+}
+
+.moku-artboard .moku-style-3 {
+  word-break:break-word;
+  font-family:'Manrope',sans-serif;
+  font-weight:500;
+  line-height:20px;
+  position:relative;
+  flex-shrink:0;
+  color:#edf5fb;
+  font-size:13px;
+  width:1238px;
+  white-space:pre-wrap;
+}
+
+.moku-artboard .moku-style-4 {
+  background:#263746;
+  height:1px;
+  position:relative;
+  flex-shrink:0;
+  width:1238px;
+}
+
+.moku-artboard .moku-style-5 {
+  display:grid;
+  align-content:center;
+  min-height:558px;
+  margin-block-end:32px;
+  position:relative;
+  flex-shrink:0;
+  width:1238px;
+}
+
+@media (min-width:901px) {
+  .moku-artboard .moku-style-5 {
+    min-height:max(558px, calc((100svh - 65px) / var(--moku-artboard-scale)));
+  }
+}
+
+.moku-artboard .moku-style-6 {
+  align-content:stretch;
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-end;
+  overflow:clip;
+  position:absolute;
+  inset:24px 0 auto;
+  z-index:1;
+  flex-shrink:0;
+  width:1238px;
+}
+
+.moku-artboard .moku-style-7 {
+  word-break:break-word;
+  font-family:'Manrope',sans-serif;
+  font-weight:400;
+  line-height:normal;
+  position:relative;
+  flex-shrink:0;
+  color:#8d9aa5;
+  font-size:12px;
+  white-space:pre;
+}
+
+.moku-artboard .moku-style-8 {
+  height:558px;
+  overflow:clip;
+  position:relative;
+  top:-12px;
+  flex-shrink:0;
+  width:1238px;
+}
+
+.moku-artboard .moku-style-8 :is(.moku-style-9, .moku-style-13, .moku-style-14, .moku-style-22, .moku-style-23) {
+  translate:0 -20px;
+}
+
+.moku-artboard .moku-style-9 {
+  word-break:break-word;
+  position:absolute;
+  height:436px;
+  left:0;
+  overflow:clip;
+  top:61px;
+  width:600px;
+}
+
+.moku-artboard .moku-style-10 {
+  position:absolute;
+  font-family:'Playfair Display',sans-serif;
+  font-weight:400;
+  line-height:100px;
+  left:0;
+  color:#f4f8fb;
+  font-size:91px;
+  top:76px;
+  width:600px;
+}
+
+.moku-artboard .moku-style-11 {
+  position:absolute;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:500;
+  line-height:42px;
+  left:0;
+  color:#afddff;
+  font-size:30px;
+  top:197px;
+  width:600px;
+}
+
+.moku-artboard .moku-style-12 {
+  position:absolute;
+  display:contents;
+  left:0;
+  top:413px;
+}
+
+.moku-artboard .moku-style-13 {
+  position:absolute;
+  background:#23313d;
+  height:1px;
+  left:0;
+  top:413px;
+  width:548px;
+}
+
+.moku-artboard .moku-style-14 {
+  word-break:break-word;
+  position:absolute;
+  align-content:stretch;
+  display:flex;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  gap:16px;
+  align-items:flex-start;
+  line-height:normal;
+  left:0;
+  overflow:clip;
+  padding-block:6px;
+  top:432px;
+}
+
+.moku-artboard .moku-style-15 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:flex-start;
+  overflow:clip;
+  position:relative;
+  flex-shrink:0;
+  width:104px;
+}
+
+.moku-artboard .moku-style-16 {
+  position:relative;
+  flex-shrink:0;
+  color:#afddff;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+.moku-artboard .moku-style-17 {
+  position:relative;
+  flex-shrink:0;
+  color:#edf5fb;
+  font-size:14px;
+  width:124px;
+}
+
+.moku-artboard .moku-style-18 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:flex-start;
+  overflow:clip;
+  position:relative;
+  flex-shrink:0;
+  width:116px;
+}
+
+.moku-artboard .moku-style-19 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:flex-start;
+  overflow:clip;
+  position:relative;
+  flex-shrink:0;
+  width:115px;
+}
+
+.moku-artboard .moku-style-20 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:flex-start;
+  overflow:clip;
+  position:relative;
+  flex-shrink:0;
+}
+
+.moku-artboard .moku-style-21 {
+  position:relative;
+  flex-shrink:0;
+  color:#edf5fb;
+  font-size:14px;
+  width:144px;
+}
+
+.moku-artboard .moku-style-22 {
+  position:absolute;
+  background:#23313d;
+  height:1px;
+  left:0;
+  top:505px;
+  width:548px;
+}
+
+.moku-artboard .moku-style-23 {
+  word-break:break-word;
+  position:absolute;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  line-height:31px;
+  left:1px;
+  color:#bdc8d0;
+  font-size:16px;
+  top:308px;
+  width:536px;
+}
+
+.moku-artboard .moku-style-24 {
+  position:absolute;
+  display:contents;
+  left:680px;
+  top:118px;
+}
+
+.moku-artboard .moku-style-25 {
+  position:absolute;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  height:379px;
+  align-items:flex-start;
+  left:680px;
+  overflow:clip;
+  border-radius:8px;
+  top:118px;
+  width:558px;
+}
+
+.moku-artboard .moku-style-26 {
+  word-break:break-word;
+  background:#0b1720;
+  border-color:#263746;
+  border-width:0.451px;
+  border-style:solid;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  position:relative;
+  flex-shrink:0;
+  width:558px;
+  height:558px;
+}
+
+.moku-artboard .moku-style-27 {
+  position:absolute;
+  line-height:10.817px;
+  left:8.56px;
+  color:#afddff;
+  font-size:9.015px;
+  top:6.76px;
+  width:54.087px;
+}
+
+.moku-artboard .moku-style-28 {
+  position:absolute;
+  line-height:7.212px;
+  left:8.56px;
+  color:#bdc8d0;
+  font-size:5.409px;
+  top:19.83px;
+  width:54.087px;
+}
+
+.moku-artboard .moku-style-29 {
+  position:absolute;
+  height:424px;
+  right:0;
+  top:88px;
+  width:624px;
+}
+
+.moku-artboard .moku-style-30 {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.moku-artboard .moku-style-31 {
+  position:absolute;
+  height:100%;
+  left:-8.85%;
+  max-width:none;
+  top:0;
+  width:121.04%;
+}
+
+.moku-artboard .moku-style-33 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  position:relative;
+  flex-shrink:0;
+  width:1238px;
+}
+
+.moku-artboard .moku-style-34 {
+  align-content:stretch;
+  display:flex;
+  gap:28px;
+  align-items:flex-start;
+  overflow:clip;
+  position:relative;
+  flex-shrink:0;
+}
+
+.moku-artboard .moku-style-35 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  height:36px;
+  align-items:flex-start;
+  overflow:clip;
+  padding-top:10px;
+  position:relative;
+  flex-shrink:0;
+  width:172px;
+}
+
+.moku-artboard .moku-style-36 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  line-height:0;
+  position:relative;
+  flex-shrink:0;
+  color:#afddff;
+  font-size:0px;
+  width:100%;
+}
+
+.moku-artboard .moku-style-37 {
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:700;
+  line-height:23.8px;
+  font-size:25px;
+}
+
+.moku-artboard .moku-style-38 {
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:700;
+  line-height:23.8px;
+  font-size:24px;
+}
+
+.moku-artboard .moku-style-39 {
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:700;
+  line-height:23.8px;
+  font-size:24px;
+  color:#fff;
+}
+
+.moku-artboard .moku-style-40 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+  align-items:flex-start;
+  overflow:clip;
+  position:relative;
+  flex-shrink:0;
+}
+
+.moku-artboard .moku-style-40 > .moku-style-42 {
+  margin-top:20px;
+}
+
+.moku-artboard .moku-style-41 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:500;
+  line-height:46px;
+  position:relative;
+  flex-shrink:0;
+  color:#f4f8fb;
+  font-size:32px;
+  width:1014px;
+}
+
+.moku-artboard .moku-style-42 {
+  align-content:stretch;
+  display:flex;
+  gap:32px;
+  align-items:flex-start;
+  position:relative;
+  flex-shrink:0;
+  width:1014px;
+}
+
+.moku-artboard .moku-style-43 {
+  background:#0b141d;
+  border-width:1px;
+  border-color:rgba(175,221,255,0.12);
+  border-style:solid;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  align-items:flex-start;
+  padding-inline:30px;
+  padding-block:28px;
+  position:relative;
+  border-radius:10px;
+  flex-shrink:0;
+  width:491px;
+}
+
+.moku-artboard .moku-style-44 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:500;
+  line-height:32px;
+  position:relative;
+  flex-shrink:0;
+  color:#f4f8fb;
+  font-size:20px;
+  width:431px;
+}
+
+.moku-artboard .moku-style-45 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  line-height:0;
+  position:relative;
+  flex-shrink:0;
+  color:#bdc8d0;
+  font-size:16px;
+  width:431px;
+}
+
+.moku-artboard .moku-style-46 {
+  line-height:29px;
+}
+
+.moku-artboard .moku-style-47 {
+  line-height:29px;
+  letter-spacing:-0.16px;
+}
+
+.moku-artboard .moku-style-48 {
+  grid-template-columns:max-content;
+  grid-template-rows:max-content;
+  display:inline-grid;
+  line-height:0;
+  place-items:start;
+  position:relative;
+  flex-shrink:0;
+}
+
+.moku-artboard .moku-style-49 {
+  word-break:break-word;
+  grid-column:1;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  gap:8px;
+  align-items:flex-start;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:431px;
+}
+
+.moku-artboard .moku-style-50 {
+  background:#0b1720;
+  border-color:#263746;
+  border-width:0.715px;
+  border-style:solid;
+  height:161px;
+  position:relative;
+  flex-shrink:0;
+  width:431px;
+}
+
+.moku-artboard .moku-style-51 {
+  position:absolute;
+  line-height:17.154px;
+  left:13.58px;
+  color:#afddff;
+  font-size:14.295px;
+  top:10.72px;
+  width:85.771px;
+}
+
+.moku-artboard .moku-style-52 {
+  position:absolute;
+  line-height:11.436px;
+  left:13.58px;
+  color:#bdc8d0;
+  font-size:8.577px;
+  top:31.45px;
+  width:85.771px;
+}
+
+.moku-artboard .moku-style-53 {
+  line-height:19px;
+  position:relative;
+  flex-shrink:0;
+  color:#9eacb8;
+  font-size:12px;
+  width:431px;
+  white-space:pre-wrap;
+}
+
+.moku-artboard .moku-style-54 {
+  grid-column:1;
+  height:161px;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:431px;
+}
+
+.moku-artboard .moku-style-55 {
+  position:absolute;
+  inset:0;
+  max-width:none;
+  object-fit:cover;
+  pointer-events:none;
+  width:100%;height:100%;
+}
+
+.moku-artboard .moku-style-56 {
+  background:#0b141d;
+  border-width:1px;
+  border-color:rgba(175,221,255,0.12);
+  border-style:solid;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  height:397px;
+  align-items:flex-start;
+  padding-inline:30px;
+  padding-block:28px;
+  position:relative;
+  border-radius:10px;
+  flex-shrink:0;
+  width:491px;
+}
+
+.moku-artboard .moku-style-57 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  line-height:29px;
+  position:relative;
+  flex-shrink:0;
+  color:#bdc8d0;
+  font-size:16px;
+  width:431px;
+}
+
+.moku-artboard .moku-style-58 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:flex-start;
+  position:relative;
+  flex-shrink:0;
+  width:431px;
+}
+
+.moku-artboard .moku-style-59 {
+  word-break:break-word;
+  background:#0b1720;
+  border-color:#263746;
+  border-width:0.715px;
+  border-style:solid;
+  grid-column:1;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  height:161px;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:431px;
+}
+
+.moku-artboard .moku-style-60 {
+  grid-column:1;
+  height:161px;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:430px;
+}
+
+.moku-artboard .moku-style-61 {
+  position:absolute;
+  height:100%;
+  left:-0.97%;
+  max-width:none;
+  top:0;
+  width:104.35%;
+}
+
+.moku-artboard .moku-style-62 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  line-height:19px;
+  position:relative;
+  flex-shrink:0;
+  color:#9eacb8;
+  font-size:12px;
+  width:431px;
+}
+
+.moku-artboard .moku-style-63 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:var(--moku-content-group-space);
+  align-items:flex-start;
+  position:relative;
+  flex-shrink:0;
+  width:1238px;
+}
+
+.moku-artboard .moku-style-64 {
+  height:1px;
+  margin-bottom:calc(48px - var(--moku-content-group-space));
+  position:relative;
+  flex-shrink:0;
+  width:1238px;
+}
+
+.moku-artboard .moku-style-65 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  height:36px;
+  align-items:flex-start;
+  overflow:clip;
+  padding-top:10px;
+  position:relative;
+  flex-shrink:0;
+  width:188px;
+}
+
+.moku-artboard .moku-style-66 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  overflow:clip;
+  position:relative;
+  flex-shrink:0;
+}
+
+.moku-artboard .moku-style-67 {
+  align-content:stretch;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  overflow:clip;
+  padding-top:2px;
+  position:relative;
+  flex-shrink:0;
+  width:196px;
+}
+
+.moku-artboard .moku-style-68 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  overflow:clip;
+  padding-block:9.5px;
+  position:relative;
+  flex-shrink:0;
+}
+
+.moku-artboard .moku-style-69 {
+  background:#afddff;
+  position:relative;
+  flex-shrink:0;
+  width:7px;
+  height:7px;
+}
+
+.moku-artboard .moku-style-70 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:500;
+  line-height:26px;
+  position:relative;
+  flex-shrink:0;
+  color:#afddff;
+  font-size:16px;
+  width:179px;
+}
+
+.moku-artboard .moku-style-71 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  position:relative;
+  flex-shrink:0;
+  width:1014px;
+}
+
+.moku-artboard .moku-style-72 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  line-height:0;
+  position:relative;
+  flex-shrink:0;
+  color:#afddff;
+  font-size:16px;
+  width:100%;
+}
+
+.moku-artboard .moku-style-73 {
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  margin-bottom:0;
+}
+
+.moku-artboard .moku-style-74 {
+  line-height:29px;
+  color:#afddff;
+}
+
+.moku-artboard .moku-style-75 {
+  list-style-type:disc;
+}
+
+.moku-artboard .moku-style-76 {
+  margin-bottom:0;
+  margin-inline-start:24px;
+}
+
+.moku-artboard .moku-style-77 {
+  line-height:29px;
+  color:#bdc8d0;
+}
+
+.moku-artboard .moku-style-78 {
+  margin-inline-start:24px;
+}
+
+.moku-artboard .moku-style-79 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  align-items:flex-start;
+  position:relative;
+  flex-shrink:0;
+  width:1014px;
+}
+
+.moku-artboard .moku-style-80 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  line-height:29px;
+  min-width:100%;
+  position:relative;
+  flex-shrink:0;
+  color:#bdc8d0;
+  font-size:16px;
+  width:min-content;
+}
+
+.moku-artboard .moku-style-81 {
+  word-break:break-word;
+  grid-column:1;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  gap:8px;
+  align-items:flex-start;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:417px;
+}
+
+.moku-artboard .moku-style-82 {
+  background:#0b1720;
+  border-color:#263746;
+  border-width:0.816px;
+  border-style:solid;
+  height:297px;
+  position:relative;
+  flex-shrink:0;
+  width:417px;
+}
+
+.moku-artboard .moku-style-83 {
+  position:absolute;
+  line-height:19.586px;
+  left:15.51px;
+  color:#afddff;
+  font-size:16.322px;
+  top:12.24px;
+  width:97.931px;
+}
+
+.moku-artboard .moku-style-84 {
+  position:absolute;
+  line-height:13.057px;
+  left:15.51px;
+  color:#bdc8d0;
+  font-size:9.793px;
+  top:35.91px;
+  width:97.931px;
+}
+
+.moku-artboard .moku-style-85 {
+  line-height:19px;
+  position:relative;
+  flex-shrink:0;
+  color:#9eacb8;
+  font-size:12px;
+  width:497px;
+  white-space:pre-wrap;
+}
+
+.moku-artboard .moku-style-86 {
+  grid-column:1;
+  height:295px;
+  margin-left:0;
+  margin-top:0.57px;
+  position:relative;
+  grid-row:1;
+  width:416px;
+}
+
+.moku-artboard .moku-style-87 {
+  position:absolute;
+  height:110.4%;
+  left:-16.19%;
+  max-width:none;
+  top:-10.53%;
+  width:139.22%;
+}
+
+.moku-artboard .moku-style-88 {
+  word-break:break-word;
+  background:#0b141d;
+  border-width:1px;
+  border-color:rgba(175,221,255,0.3);
+  border-style:solid;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  height:297px;
+  align-items:flex-start;
+  padding-inline:30px;
+  padding-block:28px;
+  position:relative;
+  border-radius:10px;
+  flex-shrink:0;
+}
+
+.moku-artboard .moku-style-89 {
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:500;
+  line-height:32px;
+  position:relative;
+  flex-shrink:0;
+  color:#afddff;
+  font-size:20px;
+  width:431px;
+}
+
+.moku-artboard .moku-style-90 {
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  line-height:29px;
+  position:relative;
+  flex-shrink:0;
+  color:#bdc8d0;
+  font-size:16px;
+  width:382px;
+}
+
+.moku-artboard .moku-style-91 {
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  line-height:29px;
+  position:relative;
+  flex-shrink:0;
+  color:#bdc8d0;
+  font-size:16px;
+  width:502px;
+}
+
+.moku-artboard .moku-style-92 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  height:36px;
+  align-items:flex-start;
+  overflow:clip;
+  padding-top:10px;
+  position:relative;
+  flex-shrink:0;
+  width:200px;
+}
+
+.moku-artboard .moku-style-93 {
+  align-content:stretch;
+  display:flex;
+  gap:28px;
+  height:512px;
+  align-items:flex-start;
+  overflow:clip;
+  position:relative;
+  flex-shrink:0;
+  width:100%;
+}
+
+.moku-artboard .moku-style-94 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  line-height:29px;
+  position:relative;
+  flex-shrink:0;
+  color:#bdc8d0;
+  font-size:16px;
+  width:100%;
+}
+
+.moku-artboard .moku-style-95 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  position:relative;
+  flex-shrink:0;
+  width:100%;
+}
+
+.moku-artboard .moku-style-96 {
+  align-content:stretch;
+  display:flex;
+  gap:30px;
+  height:468px;
+  align-items:flex-start;
+  position:relative;
+  flex-shrink:0;
+  width:1021px;
+}
+
+.moku-artboard .moku-style-97 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:flex-start;
+  position:relative;
+  flex-shrink:0;
+}
+
+.moku-artboard .moku-style-98 {
+  border-width:1px;
+  border-color:rgba(74,88,100,0.65);
+  border-style:solid;
+  height:228px;
+  position:relative;
+  border-radius:10px;
+  flex-shrink:0;
+  width:100%;
+}
+
+.moku-artboard .moku-style-99 {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:10px;
+}
+
+.moku-artboard .moku-style-100 {
+  position:absolute;
+  background:#0b141d;
+  inset:0;
+  border-radius:10px;
+}
+
+.moku-artboard .moku-style-101 {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  border-radius:10px;
+}
+
+.moku-artboard .moku-style-102 {
+  position:absolute;
+  height:184.58%;
+  left:-10.49%;
+  max-width:none;
+  top:-10.51%;
+  width:515.62%;
+}
+
+.moku-artboard .moku-style-103 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  height:38px;
+  align-items:center;
+  justify-content:center;
+  overflow:clip;
+  position:relative;
+  flex-shrink:0;
+  width:229px;
+}
+
+.moku-artboard .moku-style-104 {
+  position:relative;
+  flex-shrink:0;
+  width:32px;
+  height:32px;
+}
+
+.moku-artboard .moku-style-105 {
+  position:absolute;
+  display:block;
+  inset:0;
+  max-width:none;
+  width:100%;height:100%;
+}
+
+.moku-artboard .moku-style-106 {
+  background:#122533;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  height:156px;
+  align-items:flex-start;
+  padding:20px;
+  position:relative;
+  border-radius:10px;
+  box-shadow:0px 4px 16px 0px rgba(46,97,135,0.18),0px 8px 20px 0px rgba(0,0,0,0.4);
+  flex-shrink:0;
+  width:100%;
+}
+
+.moku-artboard .moku-style-107 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  height:126px;
+  line-height:0;
+  position:relative;
+  flex-shrink:0;
+  color:#f4f8fb;
+  font-size:0px;
+  width:100%;
+}
+
+.moku-artboard .moku-style-108 {
+  margin-bottom:0;
+  font-size:16px;
+}
+
+.moku-artboard .moku-style-109 {
+  line-height:31.5px;
+}
+
+.moku-artboard .moku-style-110 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  line-height:31.5px;
+}
+
+.moku-artboard .moku-style-111 {
+  line-height:31.5px;
+  font-size:16px;
+}
+
+.moku-artboard .moku-style-112 {
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:flex-start;
+  position:relative;
+  flex-shrink:0;
+  width:229px;
+}
+
+.moku-artboard .moku-style-113 {
+  background:#0b141d;
+  border-width:1px;
+  border-color:rgba(74,88,100,0.65);
+  border-style:solid;
+  height:228px;
+  position:relative;
+  border-radius:10px;
+  flex-shrink:0;
+  width:100%;
+}
+
+.moku-artboard .moku-style-114 {
+  position:absolute;
+  height:228px;
+  left:-1px;
+  top:-1.44px;
+  width:229px;
+}
+
+.moku-artboard .moku-style-115 {
+  position:absolute;
+  height:162.23%;
+  left:-6.15%;
+  max-width:none;
+  top:-1.8%;
+  width:450.3%;
+}
+
+.moku-artboard .moku-style-116 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  height:126px;
+  line-height:0;
+  position:relative;
+  flex-shrink:0;
+  color:#f4f8fb;
+  font-size:16px;
+  width:193px;
+}
+
+.moku-artboard .moku-style-117 {
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  line-height:31.5px;
+}
+
+.moku-artboard .moku-style-118 {
+  line-height:31.5px;
+  letter-spacing:-1.6px;
+}
+
+.moku-artboard .moku-style-119 {
+  position:absolute;
+  height:253.39%;
+  left:-10.96%;
+  max-width:none;
+  top:0;
+  width:484.02%;
+}
+
+.moku-artboard .moku-style-120 {
+  background:#122533;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  height:156px;
+  align-items:flex-start;
+  padding:20px;
+  position:relative;
+  border-radius:10px;
+  box-shadow:0px 4px 16px 0px rgba(46,97,135,0.18),0px 8px 20px 0px rgba(0,0,0,0.4);
+  flex-shrink:0;
+  width:229px;
+}
+
+.moku-artboard .moku-style-121 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  height:116px;
+  line-height:0;
+  position:relative;
+  flex-shrink:0;
+  color:#f4f8fb;
+  font-size:16px;
+  width:100%;
+}
+
+.moku-artboard .moku-style-122 {
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  line-height:31.5px;
+}
+
+.moku-artboard .moku-style-123 {
+  position:absolute;
+  height:155.56%;
+  left:0;
+  max-width:none;
+  top:0;
+  width:403.91%;
+}
+
+.moku-artboard .moku-style-124 {
+  position:absolute;
+  height:63px;
+  left:24.33px;
+  top:134px;
+  width:266.667px;
+}
+
+.moku-artboard .moku-style-125 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:700;
+  height:126px;
+  line-height:0;
+  position:relative;
+  flex-shrink:0;
+  color:#f4f8fb;
+  font-size:16px;
+  width:100%;
+}
+
+.moku-artboard .moku-style-126 {
+  margin-bottom:0;
+}
+
+.moku-artboard .moku-style-127 {
+  align-content:stretch;
+  display:flex;
+  gap:28px;
+  align-items:flex-start;
+  overflow:clip;
+  position:relative;
+  flex-shrink:0;
+  width:100%;
+}
+
+.moku-artboard .moku-style-128 {
+  width:100%;
+  min-width:0;
+  padding-inline-start:24px;
+  border-inline-start:2px solid var(--accent);
+}
+
+.moku-artboard .moku-style-128 > p {
+  color:#bdc8d0;
+  font:300 18px/1.5 'Noto Sans SC',Manrope,sans-serif;
+  overflow-wrap:anywhere;
+}
+
+.moku-artboard .moku-style-128 .moku-callout-emphasis {
+  color:#afddff;
+  font-weight:500;
+}
+
+@media (max-width:700px) {
+  .moku-artboard .moku-style-128 {
+    padding-inline-start:16px;
+  }
+}
+
+.moku-artboard .moku-style-139 {
+  align-content:stretch;
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+  line-height:0;
+  position:relative;
+  flex-shrink:0;
+  width:1014px;
+}
+
+.moku-artboard .moku-style-140 {
+  grid-template-columns:max-content;
+  grid-template-rows:max-content;
+  display:inline-grid;
+  place-items:start;
+  position:relative;
+  flex-shrink:0;
+}
+
+.moku-artboard .moku-style-141 {
+  word-break:break-word;
+  grid-column:1;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  gap:8px;
+  align-items:flex-start;
+  margin-left:0;
+  margin-top:7.76px;
+  position:relative;
+  grid-row:1;
+  width:324.667px;
+}
+
+.moku-artboard .moku-style-142 {
+  background:#0b1720;
+  border-color:#263746;
+  border-width:0.813px;
+  border-style:solid;
+  height:195.125px;
+  position:relative;
+  flex-shrink:0;
+  width:324.667px;
+}
+
+.moku-artboard .moku-style-143 {
+  position:absolute;
+  line-height:19.513px;
+  left:15.45px;
+  color:#afddff;
+  font-size:16.26px;
+  top:12.2px;
+  width:97.563px;
+}
+
+.moku-artboard .moku-style-144 {
+  position:absolute;
+  line-height:13.008px;
+  left:15.45px;
+  color:#bdc8d0;
+  font-size:9.756px;
+  top:35.77px;
+  width:97.563px;
+}
+
+.moku-artboard .moku-style-145 {
+  line-height:19px;
+  position:relative;
+  flex-shrink:0;
+  color:#9eacb8;
+  font-size:12px;
+  width:324.667px;
+  white-space:pre-wrap;
+}
+
+.moku-artboard .moku-style-146 {
+  grid-column:1;
+  height:199px;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:325px;
+}
+
+.moku-artboard .moku-style-147 {
+  position:absolute;
+  height:104.02%;
+  left:-0.09%;
+  max-width:none;
+  top:-1.85%;
+  width:100.18%;
+}
+
+.moku-artboard .moku-style-148 {
+  word-break:break-word;
+  grid-column:1;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  gap:8px;
+  align-items:flex-start;
+  margin-left:4px;
+  margin-top:0.88px;
+  position:relative;
+  grid-row:1;
+  width:324.667px;
+}
+
+.moku-artboard .moku-style-149 {
+  grid-column:1;
+  height:199px;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:333px;
+}
+
+.moku-artboard .moku-style-150 {
+  position:absolute;
+  height:100.1%;
+  left:-2.15%;
+  max-width:none;
+  top:-0.05%;
+  width:104%;
+}
+
+.moku-artboard .moku-style-151 {
+  grid-column:1;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:flex-start;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:324.667px;
+}
+
+.moku-artboard .moku-style-152 {
+  border-color:#263746;
+  border-width:0.813px;
+  border-style:solid;
+  height:195.125px;
+  position:relative;
+  flex-shrink:0;
+  width:324.667px;
+}
+
+.moku-artboard .moku-style-153 {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.moku-artboard .moku-style-154 {
+  position:absolute;
+  background:#0b1720;
+  inset:0;
+}
+
+.moku-artboard .moku-style-155 {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+}
+
+.moku-artboard .moku-style-156 {
+  position:absolute;
+  height:114.71%;
+  left:0.05%;
+  max-width:none;
+  top:-5.19%;
+  width:99.91%;
+}
+
+.moku-artboard .moku-style-157 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  line-height:19px;
+  position:relative;
+  flex-shrink:0;
+  color:#9eacb8;
+  font-size:12px;
+  width:324.667px;
+}
+
+.moku-artboard .moku-style-158 {
+  grid-column:1;
+  height:172px;
+  margin-left:16px;
+  margin-top:11.56px;
+  position:relative;
+  grid-row:1;
+  width:236px;
+}
+
+.moku-artboard .moku-style-159 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  line-height:29px;
+  position:relative;
+  flex-shrink:0;
+  color:#bdc8d0;
+  font-size:16px;
+  width:850px;
+}
+
+.moku-artboard .moku-style-160 {
+  grid-template-rows:max-content;
+  display:inline-grid;
+  line-height:0;
+  place-items:start;
+  position:relative;
+  flex-shrink:0;
+  width:100%;
+}
+
+.moku-artboard .moku-style-161 {
+  grid-column:1;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  margin-left:0;
+  margin-top:0.32px;
+  position:relative;
+  grid-row:1;
+  width:100%;
+}
+
+.moku-artboard .moku-style-162 {
+  position:absolute;
+  height:102.71%;
+  left:-0.08%;
+  max-width:none;
+  top:-1.59%;
+  width:100.16%;
+}
+
+.moku-artboard .moku-style-163 {
+  word-break:break-word;
+  background:#0b1720;
+  border-width:1px;
+  border-color:#263746;
+  border-style:solid;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  height:521px;
+  position:relative;
+  flex-shrink:0;
+  width:100%;
+}
+
+.moku-artboard .moku-style-164 {
+  position:absolute;
+  line-height:24px;
+  left:19px;
+  color:#afddff;
+  font-size:20px;
+  top:15px;
+  width:120px;
+}
+
+.moku-artboard .moku-style-165 {
+  position:absolute;
+  line-height:16px;
+  left:19px;
+  color:#bdc8d0;
+  font-size:12px;
+  top:44px;
+  width:120px;
+}
+
+.moku-artboard .moku-style-166 {
+  aspect-ratio:1150/591;
+  grid-column:1;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:100%;
+}
+
+.moku-artboard .moku-style-167 {
+  word-break:break-word;
+  grid-column:1;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  gap:8px;
+  align-items:flex-start;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:497px;
+}
+
+.moku-artboard .moku-style-168 {
+  background:#0b1720;
+  border-color:#263746;
+  border-width:0.816px;
+  border-style:solid;
+  height:297.874px;
+  position:relative;
+  flex-shrink:0;
+  width:497px;
+}
+
+.moku-artboard .moku-style-169 {
+  line-height:19px;
+  position:relative;
+  flex-shrink:0;
+  color:#9eacb8;
+  font-size:12px;
+  width:497px;
+}
+
+.moku-artboard .moku-style-170 {
+  grid-column:1;
+  height:294px;
+  margin-left:0;
+  margin-top:2.36px;
+  position:relative;
+  grid-row:1;
+  width:497px;
+}
+
+.moku-artboard .moku-style-171 {
+  position:absolute;
+  height:123.45%;
+  left:0;
+  max-width:none;
+  top:-9.91%;
+  width:100%;
+}
+
+.moku-artboard .moku-style-172 {
+  word-break:break-word;
+  grid-column:1;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  gap:8px;
+  align-items:flex-start;
+  margin-left:13px;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:497px;
+}
+
+.moku-artboard .moku-style-173 {
+  grid-column:1;
+  height:295px;
+  margin-left:0;
+  margin-top:1.68px;
+  position:relative;
+  grid-row:1;
+  width:507px;
+}
+
+.moku-artboard .moku-style-174 {
+  position:absolute;
+  height:100%;
+  left:-2.23%;
+  max-width:none;
+  top:0;
+  width:104.46%;
+}
+
+.moku-artboard .moku-style-175 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  line-height:0;
+  position:relative;
+  flex-shrink:0;
+  color:#bdc8d0;
+  font-size:16px;
+  width:1006px;
+}
+
+.moku-artboard .moku-style-176 {
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  line-height:29px;
+  color:#afddff;
+}
+
+.moku-artboard .moku-style-177 {
+  background:#0b141d;
+  border-width:1px;
+  border-color:rgba(175,221,255,0.12);
+  border-style:solid;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  height:460px;
+  align-items:flex-start;
+  padding-inline:30px;
+  padding-block:28px;
+  position:relative;
+  border-radius:10px;
+  flex-shrink:0;
+  width:491px;
+}
+
+.moku-artboard .moku-style-178 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  height:103px;
+  line-height:0;
+  position:relative;
+  flex-shrink:0;
+  color:#bdc8d0;
+  font-size:16px;
+  width:431px;
+}
+
+.moku-artboard .moku-style-179 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  line-height:29px;
+  color:#afddff;
+}
+
+.moku-artboard .moku-style-180 {
+  word-break:break-word;
+  background:#0b1720;
+  border-color:#263746;
+  border-width:0.715px;
+  border-style:solid;
+  grid-column:1;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  height:206.566px;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:431px;
+}
+
+.moku-artboard .moku-style-181 {
+  grid-column:1;
+  height:206px;
+  margin-left:0;
+  margin-top:0.49px;
+  position:relative;
+  grid-row:1;
+  width:429px;
+}
+
+.moku-artboard .moku-style-182 {
+  position:absolute;
+  height:115%;
+  left:-0.05%;
+  max-width:none;
+  top:-10.56%;
+  width:100.1%;
+}
+
+.moku-artboard .moku-style-183 {
+  word-break:break-word;
+  grid-column:1;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  line-height:19px;
+  margin-left:0;
+  margin-top:216.49px;
+  position:relative;
+  grid-row:1;
+  color:#9eacb8;
+  font-size:12px;
+  width:431px;
+}
+
+.moku-artboard .moku-style-184 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  height:105px;
+  line-height:0;
+  position:relative;
+  flex-shrink:0;
+  color:#bdc8d0;
+  font-size:0px;
+  width:431px;
+  white-space:pre-wrap;
+}
+
+.moku-artboard .moku-style-185 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  line-height:29px;
+  color:#b4c2cb;
+}
+
+.moku-artboard .moku-style-186 {
+  line-height:29px;
+  font-size:16px;
+}
+
+.moku-artboard .moku-style-187 {
+  grid-column:1;
+  height:206px;
+  margin-left:2px;
+  margin-top:0.49px;
+  position:relative;
+  grid-row:1;
+  width:427px;
+}
+
+.moku-artboard .moku-style-188 {
+  position:absolute;
+  height:116.96%;
+  left:-0.1%;
+  max-width:none;
+  top:-16.96%;
+  width:100.19%;
+}
+
+.moku-artboard .moku-style-189 {
+  word-break:break-word;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:700;
+  line-height:46px;
+  position:relative;
+  flex-shrink:0;
+  color:#f4f8fb;
+  font-size:32px;
+  width:1014px;
+}
+
+.moku-artboard .moku-style-190 {
+  grid-column:1;
+  grid-template-rows:max-content;
+  display:inline-grid;
+  margin-left:0;
+  margin-top:0;
+  place-items:start;
+  position:relative;
+  grid-row:1;
+  width:100%;
+}
+
+.moku-artboard .moku-style-191 {
+  word-break:break-word;
+  background:#0b1720;
+  border-width:1px;
+  border-color:#263746;
+  border-style:solid;
+  grid-column:1;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  height:384px;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:100%;
+}
+
+.moku-artboard .moku-style-192 {
+  aspect-ratio:1014/526;
+  grid-column:1;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:100%;
+}
+
+.moku-artboard .moku-style-193 {
+  position:absolute;
+  height:106.3%;
+  left:0;
+  max-width:none;
+  top:-0.01%;
+  width:100%;
+}
+
+.moku-artboard .moku-style-194 {
+  grid-column:1;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:324.667px;
+}
+
+.moku-artboard .moku-style-195 {
+  word-break:break-word;
+  background:#0b1720;
+  border-color:#263746;
+  border-width:0.813px;
+  border-style:solid;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:400;
+  height:195.125px;
+  position:relative;
+  flex-shrink:0;
+  width:324.667px;
+}
+
+.moku-artboard .moku-style-196 {
+  grid-column:1;
+  height:184px;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:325px;
+}
+
+.moku-artboard .moku-style-197 {
+  position:absolute;
+  height:102.16%;
+  left:-4.61%;
+  max-width:none;
+  top:-0.02%;
+  width:104.61%;
+}
+
+.moku-artboard .moku-style-198 {
+  grid-column:1;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  height:194.997px;
+  align-items:flex-start;
+  margin-left:0;
+  margin-top:0.01px;
+  position:relative;
+  grid-row:1;
+  width:324.667px;
+}
+
+.moku-artboard .moku-style-199 {
+  position:absolute;
+  height:100%;
+  left:-1.67%;
+  max-width:none;
+  top:0;
+  width:102.39%;
+}
+
+.moku-artboard .moku-style-200 {
+  grid-column:1;
+  align-content:stretch;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  margin-left:0;
+  margin-top:0.01px;
+  position:relative;
+  grid-row:1;
+  width:324.667px;
+}
+
+.moku-artboard .moku-style-201 {
+  grid-column:1;
+  height:182px;
+  margin-left:0;
+  margin-top:0.01px;
+  position:relative;
+  grid-row:1;
+  width:311px;
+}
+
+.moku-artboard .moku-style-202 {
+  grid-column:1;
+  height:184px;
+  margin-left:0;
+  margin-top:0;
+  position:relative;
+  grid-row:1;
+  width:322px;
+}
+
+.moku-artboard .moku-style-203 {
+  position:absolute;
+  height:101.63%;
+  left:-2.69%;
+  max-width:none;
+  top:0;
+  width:105.05%;
+}

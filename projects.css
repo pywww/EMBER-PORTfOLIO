@@ -21,7 +21,7 @@ body.projects-page.frosted-nav-page .detail-nav { background:linear-gradient(to 
 .projects-page .detail-main h1 { max-width:none; margin:0; color:#edf5fb; font:500 clamp(50px,calc(5.6vw - 4px),100px)/.93 Manrope,sans-serif; letter-spacing:-.04em; }
 .projects-page .projects-subtitle { margin:clamp(18px,1.8vw,30px) 0 0; color:#afddff; font:italic 400 clamp(1.6875rem,2.1vw,2.5rem)/1.2 'Playfair Display',Georgia,serif; letter-spacing:-.025em; }
 .projects-page .lede { max-width:65ch; margin:clamp(22px,2vw,36px) 0 0; color:#abb8c2; font:400 clamp(16px,1.044vw,19px)/1.75 'Noto Sans SC',sans-serif; }
-.projects-page .project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,1200px); margin-inline:auto; gap:clamp(52px,7vw,112px); margin-top:clamp(36px,5vh,56px); align-items:start; }
+.projects-page .project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:min(100%,1664px); margin-inline:auto; gap:clamp(32px,4.2vw,80px); margin-top:clamp(36px,5vh,56px); align-items:start; }
 .projects-page .project-card { display:flex; flex-direction:column; min-width:0; color:var(--paper); text-decoration:none; }
 .projects-page .project-card:focus-visible { outline:2px solid var(--accent); outline-offset:6px; }
 .projects-page .project-cover { position:relative; display:grid; place-items:center; width:100%; height:clamp(202px,23vw,280px); overflow:visible; margin:0; background:radial-gradient(ellipse 52% 30% at 50% 70%,rgba(81,150,197,.12),transparent 100%); }
@@ -31,12 +31,20 @@ body.projects-page.frosted-nav-page .detail-nav { background:linear-gradient(to 
 .projects-page .project-cover img { transition:transform 280ms cubic-bezier(.2,.75,.2,1); }
 .projects-page .project-copy { border-top:1px solid rgba(175,221,255,.27); transition:border-color 280ms ease; }
 @media(hover:hover) and (pointer:fine){
-  .projects-page a.project-card:hover .project-cover img { transform:translateY(-6px) scale(1.06); }
+  .projects-page .project-card:hover .project-cover img { transform:translateY(-6px) scale(1.06); }
 }
 .projects-page .project-card:is(:hover,:focus-visible) .project-copy { border-top-color:rgba(175,221,255,.65); }
 .projects-page .project-card:is(:hover,:focus-visible) .project-view-cue { opacity:1; transform:translateY(0); }
 .projects-page .project-card:is(:hover,:focus-visible) .project-tags { opacity:0; transform:translateY(-4px); }
-@media(prefers-reduced-motion:reduce){.projects-page .project-cover img,.projects-page .project-copy,.projects-page .project-view-cue,.projects-page .project-tags{transition:none}.projects-page a.project-card:hover .project-cover img{transform:none}}
+.projects-page .project-moku-image {
+  display:block;
+  width:min(100%,345px);
+  height:79%;
+  min-height:0;
+  object-fit:contain;
+  filter:saturate(.64) hue-rotate(12deg) brightness(.96);
+}
+@media(prefers-reduced-motion:reduce){.projects-page .project-cover img,.projects-page .project-copy,.projects-page .project-view-cue,.projects-page .project-tags{transition:none}.projects-page .project-card:hover .project-cover img{transform:none}}
 .projects-page .project-copy { display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:start; align-items:start; gap:8px 16px; padding:17px 0 0; background:transparent; }
 .projects-page .project-category { grid-column:1; grid-row:1; margin:0; color:var(--accent); font-size:12px; font-weight:500; line-height:1.5; letter-spacing:.075em; }
 .projects-page .project-tags { grid-column:2; grid-row:1; display:flex; justify-content:flex-end; gap:6px; opacity:1; transform:translateY(0); transition:opacity 220ms ease,transform 280ms cubic-bezier(.2,.75,.2,1); pointer-events:none; }
@@ -60,7 +68,7 @@ body.projects-page.frosted-nav-page .detail-nav { background:linear-gradient(to 
   .projects-page .lede { margin-top:16px; font-size:14px; }
 }
 @media (max-width:1000px) {
-  .projects-page .project-grid { gap:var(--project-space-lg); }
+  .projects-page .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--project-space-lg); }
   .projects-page .project-copy { padding:16px 0 0; }
   .projects-page .project-description { font-size:14px; }
 }
