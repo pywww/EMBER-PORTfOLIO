@@ -50,7 +50,7 @@ html.has-home-journey body { height: auto; min-height: 100%; overflow: visible; 
   color: #edf5fb;
 }
 .journey-about.about-page { background: transparent; }
-.journey-about:not(.journey-stage) { --photo-wall-hold: clamp(180px, 24vh, 240px); padding-bottom: var(--photo-wall-hold); }
+.journey-about:not(.journey-stage) { --photo-wall-hold: clamp(240px, calc(24vh + 60px), 300px); padding-bottom: var(--photo-wall-hold); }
 .journey-about.is-stage-hidden { visibility: hidden; }
 .journey-stage { position: fixed; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; transform-origin: center; }
 .journey-about::before {
