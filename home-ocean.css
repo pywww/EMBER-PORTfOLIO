@@ -91,7 +91,7 @@
 .grid-lines .p22 { top: calc(71.4% + 20px); }
 .grid-lines .p12 { display: none; }
 .hero-title { text-shadow: 0 2px 24px rgb(3 12 22 / .45); }
-.primary-cta { white-space: nowrap; }
+.hero-project-label { white-space: nowrap; }
 
 @media (max-width: 767px) {
   .ocean-surface { opacity: .8; }
