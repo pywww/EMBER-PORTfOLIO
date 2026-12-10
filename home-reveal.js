@@ -13,7 +13,7 @@
     worker?.terminate();
     clearTimeout(safetyTimer);
   };
-  const safetyTimer = setTimeout(finish, 6000);
+  const safetyTimer = setTimeout(finish, 2200);
   try {
     if (!overlay.transferControlToOffscreen || !window.Worker) throw new Error('Offscreen canvas unavailable');
     worker = new Worker('./home-reveal-worker.js?v=20261104-no-center-orb-1');

@@ -4,7 +4,8 @@
   'use strict';
   if (window.self !== window.top || document.querySelector('.journey-track')) return;
   const hero = document.querySelector('.hero');
-  const video = hero?.querySelector('video');
+  const jellyLayer = document.querySelector('.journey-jelly-layer');
+  const video = jellyLayer?.querySelector('video');
   if (!hero || !video) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const track = document.createElement('div');
@@ -51,11 +52,6 @@
   ocean.className = 'journey-ocean';
   ocean.setAttribute('aria-hidden', 'true');
   document.body.append(ocean);
-  const jellyLayer = document.createElement('div');
-  jellyLayer.className = 'journey-jelly-layer';
-  jellyLayer.setAttribute('aria-hidden', 'true');
-  jellyLayer.hidden = true;
-  document.body.append(jellyLayer);
   // A softly displaced mask lets the actual sea texture open without a geometric outline.
   const aperture = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   aperture.setAttribute('aria-hidden', 'true');
@@ -159,15 +155,11 @@
       h * .46 + Math.sin(a) * (radius + ridge * strength) + warpY * strength];
   };
   const lerp = (a, z, p) => a + (z - a) * p;
-  function syncVideoVisibility() {
-    const playing = !reduced.matches && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA
-      && !video.paused && !video.error;
-    video.classList.toggle('is-video-ready', playing);
-  }
-
   function resumeVideo() {
-    if (!document.hidden && !reduced.matches && video.paused && !video.error) {
-      video.play().catch(syncVideoVisibility);
+    if (!document.hidden && !jellyLayer.hidden && !reduced.matches && video.paused && !video.error) {
+      video.play().catch(() => {
+        // A browser may defer autoplay until a real user interaction.
+      });
     }
   }
   function measure() {
@@ -240,15 +232,9 @@
     if (nodes) nodes.style.transform = enabled && scroll > 0 ? `translate3d(${18 * opening}px,0,0)` : '';
     // The entrance is a fixed visual layer; hand off to the real document only at its natural top.
     const onStage = enabled && targetY >= entranceStart && targetY < aboutTop;
-    const showJellyLayer = enabled && targetY < aboutTop;
-    // Keep one video in one layer across scroll boundaries; moving it during
-    // every crossing can interrupt decoding.
+    const showJellyLayer = !reduced.matches && targetY < aboutTop;
     const enteringJellyLayer = showJellyLayer && jellyLayer.hidden;
     jellyLayer.hidden = !showJellyLayer;
-    if (enabled && video.parentElement !== jellyLayer) {
-      jellyLayer.append(video);
-    }
-    else if (!enabled && video.parentElement === jellyLayer) hero.prepend(video);
     if (enteringJellyLayer) resumeVideo();
     jellyLayer.classList.toggle('is-stage', onStage);
     stage.style.visibility = onStage ? 'visible' : 'hidden';
@@ -261,14 +247,7 @@
     stage.style.setProperty('--journey-copy', String(enabled ? ease((entrance - .16) / .30) : 1));
     stage.style.setProperty('--journey-roles', String(enabled ? ease((entrance - .23) / .30) : 1));
     stage.style.setProperty('--journey-actions', String(enabled ? ease((entrance - .30) / .30) : 1));
-    syncVideoVisibility();
-    if (enabled && scroll > 0) {
-      video.classList.remove('anim-fade-in');
-      const jellyOpacity = 1 - sceneRetreat;
-      video.style.opacity = String(jellyOpacity);
-    } else {
-      video.style.opacity = '';
-    }
+    jellyLayer.style.opacity = enabled && scroll > 0 ? String(1 - sceneRetreat) : '';
     const inAbout = targetY >= aboutTop - 100;
     nav.classList.toggle('is-about', inAbout);
     nav.querySelector('a[href="#about"]')?.toggleAttribute('aria-current', inAbout);
@@ -277,8 +256,13 @@
     if (Math.abs(targetY - smoothedY) > .1) frame = requestAnimationFrame(render);
   }
   function requestRender() { if (!frame) frame = requestAnimationFrame(render); }
-  ['loadeddata', 'canplay', 'playing', 'pause', 'waiting', 'error', 'emptied'].forEach(type => video.addEventListener(type, syncVideoVisibility));
+  // Let the original fade start only after the video can render moving frames.
+  const revealVideo = () => video.classList.add('has-played');
+  if (!video.paused && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA && !video.error) revealVideo();
+  else video.addEventListener('playing', revealVideo, { once: true });
   video.addEventListener('canplay', resumeVideo);
+  window.addEventListener('pointerdown', resumeVideo, { passive: true });
+  window.addEventListener('keydown', resumeVideo);
   window.addEventListener('pageshow', resumeVideo);
   window.addEventListener('scroll', requestRender, { passive: true });
   window.addEventListener('resize', () => { measure(); requestRender(); }, { passive: true });
@@ -331,7 +315,6 @@
     track.style.height = '100svh';
   });
   measure();
-  syncVideoVisibility();
   resumeVideo();
   requestRender();
 })();
