@@ -7,16 +7,16 @@
     <title>EMBER // AI PRODUCT PORTFOLIO</title>
     <style>
       #home-opening-veil { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9999; pointer-events: none; background: #020407; animation: home-veil-timeout 0s 7s forwards; }
-      html.home-opening .hero-video, html.home-opening .hero-fallback, html.home-opening .content-layer, html.home-opening .journey-nav { visibility: hidden; }
+      html.home-opening .hero-video, html.home-opening .content-layer, html.home-opening .journey-nav { visibility: hidden; }
       html.home-opening .anim-fade-up, html.home-opening .anim-fade-in, html.home-opening .node-square, html.home-opening .connector, html.home-opening .plus { animation-play-state: paused; }
       @keyframes home-veil-timeout { to { visibility: hidden; } }
       @media (prefers-reduced-motion: reduce) { #home-opening-veil { display: none; } }
     </style>
     <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('home-opening');</script>
     <link href="./local-fonts.css?v=20261117-local" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=20261210-centered-project-label" />
-    <link rel="stylesheet" href="./home-ocean.css?v=20261130-static-project-label" />
-    <link rel="stylesheet" href="./home-journey.css?v=20261130-photo-wall-hold" />
+    <link rel="stylesheet" href="./styles.css?v=20261210-video-only" />
+    <link rel="stylesheet" href="./home-ocean.css?v=20261210-video-only" />
+    <link rel="stylesheet" href="./home-journey.css?v=20261210-video-only" />
     <link rel="stylesheet" href="./home-ending.css?v=20261116-matched-type-1" />
     <link rel="prefetch" href="./about.html" />
     <link rel="prefetch" href="./internship.html" />
@@ -24,15 +24,13 @@
     <link rel="prefetch" href="./detail.css" as="style" />
     <link rel="prefetch" href="./navigation.css" as="style" />
     <link rel="prefetch" href="./assets/profile-photo-graded-v3.webp" as="image" />
-    <link rel="prefetch" href="./assets/hero-orchids.png" as="image" />
   </head>
   <body>
     <canvas id="home-opening-veil" aria-hidden="true"></canvas>
     <section class="hero" aria-labelledby="hero-title">
-      <video class="hero-video anim-fade-in" autoplay muted loop playsinline>
+      <video class="hero-video anim-fade-in" autoplay muted loop playsinline preload="auto">
         <source src="./assets/home-background-original-20261117.mp4" type="video/mp4" />
       </video>
-      <img class="hero-fallback" src="./assets/hero-orchids.png" alt="" aria-hidden="true" />
       <div class="ocean-atmosphere" aria-hidden="true">
         <div class="ocean-surface"></div>
         <div class="ocean-sunrays"></div>
@@ -79,8 +77,8 @@
       </div>
     </section>
     <script src="./home-reveal.js?v=20261104-no-center-orb-1"></script>
-    <script src="./script.js?v=20261210-wake-radius"></script>
-    <script src="./home-journey.js?v=20261118-no-language"></script>
+    <script src="./script.js?v=20261210-video-only"></script>
+    <script src="./home-journey.js?v=20261210-video-only"></script>
     <link rel="stylesheet" href="./journey-sections.css?v=seam-base-34">
     <script src="./journey-rift-edge.js?v=20261116-perf"></script>
     <script src="./growth-reveal.js?v=20261117-work-entrance"></script>

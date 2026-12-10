@@ -15,8 +15,7 @@
 
 /* Screen removes the black field so the water remains continuous.
    Suppress faint blue spill and keep highlights close to a silver-blue white. */
-.hero-video,
-.hero-fallback {
+.hero-video {
   mix-blend-mode: screen;
 }
 .hero-video {
@@ -26,9 +25,6 @@
 
 /* Keep the cursor-revealed texture subordinate to the organisms. */
 .ocean-wake { filter: brightness(.62) saturate(.76); }
-
-.hero.video-error .hero-fallback { z-index: -2; opacity: 1; }
-.hero.video-error .hero-video { visibility: hidden; }
 
 .ocean-atmosphere {
   position: absolute;
@@ -103,5 +99,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ocean-sunrays { animation: none; opacity: var(--ray-opacity, 1); }
-  .hero .hero-fallback { z-index: -2; opacity: 1; }
 }

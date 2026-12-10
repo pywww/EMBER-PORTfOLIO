@@ -120,26 +120,10 @@
   }
   const fineDistortions = [apertureFilter, edgeFilter].map(filter => filter.querySelectorAll('feDisplacementMap')[1]);
 
-  const organism = document.createElement('div');
-  organism.className = 'journey-organism';
-  organism.setAttribute('aria-hidden', 'true');
-  const canvas = document.createElement('canvas');
-  canvas.width = 960; canvas.height = 542;
-  organism.append(canvas);
-  document.body.append(organism);
-  const ctx = canvas.getContext('2d', { alpha: true });
-  const mask = document.createElement('canvas');
-  mask.width = 960; mask.height = 542;
-  const m = mask.getContext('2d');
-  const blend = document.createElement('canvas');
-  blend.width = 960; blend.height = 542;
-  const b = blend.getContext('2d');
-  let maskSource = '', ready = false, active = false, frame = 0;
+  let ready = false, frame = 0;
   let previousTime = 0, smoothedY = window.scrollY, w = innerWidth, h = innerHeight;
-  let aboutTop = 0, anchorX = 0, anchorY = 0, sourceKind = 'video';
-  let lastDraw = -1;
-  let lastIsolation = -1;
-  let isolation = 0, layout = {};
+  let aboutTop = 0;
+  const layout = {};
   const retiring = ['.hero-copy', '.node-system', '.grid-lines', '.ocean-atmosphere', '.ocean-wake', '.bottom-row'].map(s => hero.querySelector(s)).filter(Boolean);
   const clamp = value => Math.max(0, Math.min(1, value));
   const ease = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
@@ -175,42 +159,16 @@
       h * .46 + Math.sin(a) * (radius + ridge * strength) + warpY * strength];
   };
   const lerp = (a, z, p) => a + (z - a) * p;
-  const fallback = hero.querySelector('.hero-fallback');
   function syncVideoVisibility() {
-    const playing = !reduced.matches && video.readyState >= 2 && video.videoWidth > 0 && !video.paused && !video.error;
-    hero.classList.toggle('journey-video-ready', playing);
-    jellyLayer.classList.toggle('is-video-ready', playing);
-    if (!reduced.matches) hero.classList.toggle('video-error', !playing);
+    const playing = !reduced.matches && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA
+      && !video.paused && !video.error;
+    video.classList.toggle('is-video-ready', playing);
   }
 
-  function ellipse(x, y, rx, ry) {
-    m.save();
-    m.translate(x * 960, y * 542);
-    m.scale(rx * 960, ry * 542);
-    const gradient = m.createRadialGradient(0, 0, .66, 0, 0, 1);
-    gradient.addColorStop(0, '#fff');
-    gradient.addColorStop(1, 'transparent');
-    m.fillStyle = gradient;
-    m.fillRect(-1, -1, 2, 2);
-    m.restore();
-  }
-  function makeMask(kind) {
-    m.clearRect(0, 0, 960, 542);
-    m.globalCompositeOperation = 'source-over';
-    if (kind === 'video') {
-      // Keep the lower-right organism in its original video position.
-      ellipse(.607, .604, .102, .146);
-      ellipse(.623, .817, .122, .20);
-      m.globalCompositeOperation = 'destination-out';
-      ellipse(.46, .44, .12, .16);
-    } else {
-      ellipse(.79, .66, .23, .12);
-      ellipse(.79, .82, .20, .18);
-      m.globalCompositeOperation = 'destination-out';
-      ellipse(.342, .46, .265, .16);
+  function resumeVideo() {
+    if (!document.hidden && !reduced.matches && video.paused && !video.error) {
+      video.play().catch(syncVideoVisibility);
     }
-    m.globalCompositeOperation = 'source-over';
-    maskSource = kind;
   }
   function measure() {
     w = innerWidth; h = innerHeight;
@@ -221,53 +179,11 @@
     edgeLight.setAttribute('viewBox', `0 0 ${w} ${h}`);
     dissolveLight.setAttribute('viewBox', `0 0 ${w} ${h}`);
     aboutTop = track.getBoundingClientRect().bottom + window.scrollY;
-    const sourceW = sourceKind === 'video' ? 1912 : 1024;
-    const sourceH = sourceKind === 'video' ? 1080 : 1536;
-    const cx = sourceKind === 'video' ? .607 : .79;
-    const cy = sourceKind === 'video' ? .604 : .66;
-    const fit = sourceKind === 'video' ? Math.max(w / sourceW, h / sourceH) : Math.min(w / sourceW, h / sourceH);
-    const localX = w / 2 + (cx - .5) * sourceW * fit;
-    const localY = h / 2 + (cy - .5) * sourceH * fit;
-    anchorX = w / 2 + (localX - w / 2) * 1.03 + Math.max(18, Math.min(w * .03, 56));
-    anchorY = h / 2 + (localY - h / 2) * 1.03;
-    organism.style.transformOrigin = `${anchorX}px ${anchorY}px`;
-    canvas.style.objectFit = sourceKind === 'video' ? 'cover' : 'contain';
     for (const [key, selector] of Object.entries({experience:'.about-experience',outside:'.about-outside',wall:'.photo-wall',next:'.about-next'})) {
       const el = about.querySelector(selector);
       layout[key] = el ? el.getBoundingClientRect().top + window.scrollY : key === 'next' ? (layout.wallBottom || aboutTop + h) + h : aboutTop + h;
       if (key === 'wall') layout.wallBottom = layout[key] + (el?.offsetHeight || h);
     }
-  }
-  function draw() {
-    if (!ctx || !b) return false;
-    const kind = video.readyState >= 2 && video.videoWidth ? 'video' : 'image';
-    const source = kind === 'video' ? video : fallback;
-    if (kind === 'image' && (!fallback.complete || !fallback.naturalWidth)) return false;
-    if (maskSource !== kind) {
-      sourceKind = kind;
-      canvas.height = mask.height = blend.height = kind === 'video' ? 542 : 1440;
-      // Normalized mask coordinates use the same 960×542 coordinate system.
-      m.setTransform(1, 0, 0, mask.height / 542, 0, 0);
-      makeMask(kind);
-      measure();
-    }
-    const height = canvas.height;
-    // One owner renders the whole source; only the other two organisms fade out.
-    m.save();
-    m.setTransform(1, 0, 0, 1, 0, 0);
-    m.globalCompositeOperation = 'destination-over';
-    m.globalAlpha = 1 - isolation;
-    m.fillStyle = '#fff';
-    m.fillRect(0, 0, 960, height);
-    m.restore();
-    ctx.clearRect(0, 0, 960, height);
-    ctx.drawImage(source, 0, 0, 960, height);
-    b.clearRect(0, 0, 960, height);
-    b.drawImage(mask, 0, 0);
-    ctx.globalCompositeOperation = 'destination-in';
-    ctx.drawImage(blend, 0, 0);
-    ctx.globalCompositeOperation = 'source-over';
-    return true;
   }
   function render(time) {
     frame = 0;
@@ -326,13 +242,14 @@
     const onStage = enabled && targetY >= entranceStart && targetY < aboutTop;
     const showJellyLayer = enabled && targetY < aboutTop;
     // Keep one video in one layer across scroll boundaries; moving it during
-    // every crossing can interrupt decoding and expose the fallback image.
+    // every crossing can interrupt decoding.
+    const enteringJellyLayer = showJellyLayer && jellyLayer.hidden;
+    jellyLayer.hidden = !showJellyLayer;
     if (enabled && video.parentElement !== jellyLayer) {
       jellyLayer.append(video);
-      if (video.paused && !video.error) video.play().catch(() => syncVideoVisibility());
     }
     else if (!enabled && video.parentElement === jellyLayer) hero.prepend(video);
-    jellyLayer.hidden = !showJellyLayer;
+    if (enteringJellyLayer) resumeVideo();
     jellyLayer.classList.toggle('is-stage', onStage);
     stage.style.visibility = onStage ? 'visible' : 'hidden';
     stage.style.transform = '';
@@ -344,16 +261,13 @@
     stage.style.setProperty('--journey-copy', String(enabled ? ease((entrance - .16) / .30) : 1));
     stage.style.setProperty('--journey-roles', String(enabled ? ease((entrance - .23) / .30) : 1));
     stage.style.setProperty('--journey-actions', String(enabled ? ease((entrance - .30) / .30) : 1));
-    organism.style.opacity = '0';
-    hero.classList.remove('journey-canvas');
     syncVideoVisibility();
     if (enabled && scroll > 0) {
       video.classList.remove('anim-fade-in');
       const jellyOpacity = 1 - sceneRetreat;
       video.style.opacity = String(jellyOpacity);
-      fallback.style.opacity = String(jellyOpacity);
     } else {
-      video.style.opacity = ''; fallback.style.opacity = '';
+      video.style.opacity = '';
     }
     const inAbout = targetY >= aboutTop - 100;
     nav.classList.toggle('is-about', inAbout);
@@ -363,11 +277,13 @@
     if (Math.abs(targetY - smoothedY) > .1) frame = requestAnimationFrame(render);
   }
   function requestRender() { if (!frame) frame = requestAnimationFrame(render); }
-  ['loadeddata', 'canplay', 'playing', 'pause', 'error', 'emptied'].forEach(type => video.addEventListener(type, () => { syncVideoVisibility(); requestRender(); }));
+  ['loadeddata', 'canplay', 'playing', 'pause', 'waiting', 'error', 'emptied'].forEach(type => video.addEventListener(type, syncVideoVisibility));
+  video.addEventListener('canplay', resumeVideo);
+  window.addEventListener('pageshow', resumeVideo);
   window.addEventListener('scroll', requestRender, { passive: true });
   window.addEventListener('resize', () => { measure(); requestRender(); }, { passive: true });
-  document.addEventListener('visibilitychange', requestRender);
-  reduced.addEventListener('change', () => { measure(); requestRender(); });
+  document.addEventListener('visibilitychange', () => { resumeVideo(); requestRender(); });
+  reduced.addEventListener('change', () => { resumeVideo(); measure(); requestRender(); });
   const syncLanguage = () => {
     const lang = 'en';
     [about, stage].forEach(section => section.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset[lang]; }));
@@ -415,5 +331,7 @@
     track.style.height = '100svh';
   });
   measure();
+  syncVideoVisibility();
+  resumeVideo();
   requestRender();
 })();
